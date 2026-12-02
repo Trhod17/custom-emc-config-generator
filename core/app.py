@@ -9,7 +9,7 @@ from core.generators.generator import Generator
 from core.generators.projecte import Projecte, ProjecteOld
 from core.generators.tekkitrestrict import TekkitRestrict
 from core.items.itemee2 import ItemEE2
-from core.item import ItemModern, ItemPreFlattening
+from core.items.item import ItemModern, ItemPreFlattening
 from core.logger import log
 from core.modpack import ModPack
 from core.registry import Registry

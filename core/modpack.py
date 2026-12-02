@@ -57,12 +57,12 @@ class Mod:
         self.modid = data.get("modid")
         self.items = []
 
-        for config_name in data.get("configs", []):
-            config_path = MODPACKS_DIR / modpack_id / f"{config_name}.yml"
-            if config_path.is_file():
-                with config_path.open("r", encoding="utf-8") as stream:
+        for mod_name in data.get("mods", []):
+            mod_path = MODPACKS_DIR / modpack_id / f"{mod_name}.yml"
+            if mod_path.is_file():
+                with mod_path.open("r", encoding="utf-8") as stream:
                     objs = yaml.safe_load(stream)
                 if objs:
                     self.items.append(objs)
             else:
-                log.warning(f"Mod file missing: {config_path}")
+                log.warning(f"Mod file missing: {mod_path}")

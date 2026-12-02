@@ -1,40 +1,44 @@
 # EMC Config Generator
 
-Only supports modpacks that use EE2 for minecraft 1.2.5
-
-## Supported ways of modification
-- CustomEMC (In [mods](mods/1.2.5) folder)(Simply place in modpack mods folder and copy the CustomEmc.cfg in the output directory)
-- [Tekkit Restrict](https://dev.bukkit.org/projects/tekkit-restrict)
-
-### Non-Emc Modifications
-- Essentials worth.yml and items.csv
-
-## Config Packs
-
-Check the Github Wiki or
-
-Info in [wiki](wiki/) folder
-
-- [Modpack layout](wiki/layout.md)
-- [modpack.yml spec](docs/home.md)
-- [{mod}.yml spec](docs/mod.md)
-
-## Requirements
-- Python 3.x
-- `packaging`
-- `Pygments`
-- `PyYAML`
-- `rich`
+Generates EMC and item configuration files for Minecraft modpacks across Equivalent Exchange 2 (`1.0(if version of customemc exists - 1.2.5`), legacy ProjectE (`1.7.10 - 1.9`), and modern ProjectE (`1.12.2 and above`), as well as support for `CustomEMC` functions other than addemc, `TekkitRestrict`, and `Essentials` formats
 
 
-## Usage
-1. Clone the repository or Download from [releases](https://github.com/Trhod17/custom-emc-config-generator/releases) (Download `Source code (zip)`)
-2. Install the required Python packages:
+## Supported ways of modification in minecraft
+* CustomEMC (In [mods](mods/1.2.5) folder)(Simply place in modpack mods folder and copy the CustomEmc.cfg in the output directory)
+* [Tekkit Restrict](https://dev.bukkit.org/projects/tekkit-restrict)
+* ProjectE if using for modpacks 1.7.10 or above
+
+## Project Structure
+
+* `main.py` — CLI entry point supporting `--pack`, `--dry-run`, and `--debug`
+* `core/` — Pipeline orchestration (`app.py`), modpack/mod parsers (`modpack.py`), item models (`core/items/`), recipe and EMC logic (`recipe.py`, `itembase.py`), registry (`registry.py`), logging (`logger.py`), and output generators (`core/generators/`).
+* `modpacks/` — Modpack definitions (`modpack.yml`) and item YAML files organized by modpack ID.
+* `output/` — Generated configuration files grouped by `<modpack_id>/<modpack_version>/<generator>/`.
+* `wiki/` — Format specifications and troubleshooting notes.
+
+## Setup
+
+Install dependencies from `requirements.txt`
+
 ```bash
 pip install -r requirements.txt
 ```
-3. Create or edit modpacks in the modpacks directory
-4. Run the script
-```bash
+
+## Usage
+Generate configs for all modpacks in modpacks/:
+
+```Bash
 python main.py
+```
+
+Run a single modpack with dry-run validation and debug console logging:
+
+```Bash
+python main.py --pack tekkitclassic --dry-run --debug
+```
+
+Run unit tests:
+
+```Bash
+python -m pytest -v
 ```

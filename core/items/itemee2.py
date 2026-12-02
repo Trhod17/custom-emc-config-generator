@@ -1,4 +1,4 @@
-from core.item import ItemBase
+from core.items.item import ItemBase
 
 
 # from core.recipe import Recipe

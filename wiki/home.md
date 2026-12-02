@@ -1,12 +1,16 @@
-# Modpack Yaml (modpack.yml) Spec
+# Modpack Configuration (`modpack.yml`)
+
+Each modpack directory under `modpacks/` must contain a `modpack.yml` file.
 
 ```yaml
 #Config Name {Required}
 name: Example
 #Config Pack ID {Required}
 modpack_id: example
-#Modpack Version {Optional}
+#Modpack Version {Required}
 modpack_version: 1.0.0
+#Game Version {Required}
+game_version: 1.2.5
 #Era
 era: ee2
 #List of Mods {Required}
@@ -59,6 +63,14 @@ modpack_id: example
 ```yaml
 modpack_version: 1.0.0
 #Set the version of the modpack
+```
+
+
+## game_version (Required)
+
+```yaml
+game_version: 1.2.5
+#The Game Version
 ```
 
 ## era

@@ -5,7 +5,7 @@ from core.generators.customemc import CustomEmc
 from core.generators.essentials import EssentialsItems, EssentialsWorth
 from core.generators.projecte import Projecte, ProjecteOld
 from core.generators.tekkitrestrict import TekkitRestrict
-from core.item import CyclicRecipeError, ItemBase
+from core.items.item import CyclicRecipeError, ItemBase
 from core.items.itemee2 import ItemEE2
 from core.recipe import Recipe
 from core.registry import DuplicateItemError, ItemNotFoundError, Registry
