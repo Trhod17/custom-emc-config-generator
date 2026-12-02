@@ -1,5 +1,5 @@
-from core.items.itembase import ItemBase
-from core.logger import log
+from core.item import ItemBase
+
 
 # from core.recipe import Recipe
 
@@ -16,52 +16,17 @@ class ItemEE2(ItemBase):
         self.unrepairable = False
         self.add_ore = False
 
-    def parse(self, name, data, mod):
+    def parse(self, name: str, data: dict, mod) -> None:
         super().parse(name, data, mod)
-        self.id = data["id"]
-        if "meta" in data:
-            self.meta = data["meta"]
+        self.id = data.get("id")
+        self.meta = data.get("meta", 0) or 0
 
-        if "custom_emc_extras" in data:
+        extras = data.get("custom_emc_extras")
+        if isinstance(extras, dict) and extras:
             self.custom_emc_extras = True
-
-            sub_data = data["custom_emc_extras"]
-
-            if "num_dusts" in sub_data and "dust_tier" in sub_data:
-                self.num_dusts = sub_data["num_dusts"]
-                self.dust_tier = sub_data["dust_tier"]
-
-            if "add_as_fuel" in sub_data:
-                self.add_as_fuel = sub_data["add_as_fuel"]
-
-            if "unrepairable" in sub_data:
-                self.unrepairable = sub_data["unrepairable"]
-
-            if "add_ore" in sub_data:
-                self.add_ore = sub_data["add_ore"]
-
-    def parse_recipe(self, registry) -> None:
-        super().parse_recipe(registry)
-
-    def parse_emc(self) -> int:
-        new_emc = 0
-
-        if not self.has_recipe:
-            log.debug(f"EMC for {self.name} unchanged from {self.emc}")
-            return self.emc
-
-        for ingredient in self.recipe.items:
-            if not ingredient.item.has_recipe:
-                new_emc += ingredient.item.emc * ingredient.qty
-
-            if ingredient.item.emc == 0:
-                new_emc += ingredient.item.parse_emc() * ingredient.qty
-                continue
-
-            if ingredient.item.emc >= 1:
-                new_emc += ingredient.item.emc * ingredient.qty
-
-        self.emc += new_emc // self.qty
-        log.debug(f"{new_emc} {self.qty}, {new_emc // self.qty}")
-        log.debug(f"Setting EMC for {self.name} to {self.emc}")
-        return self.emc
+            if "num_dusts" in extras and "dust_tier" in extras:
+                self.num_dusts = extras["num_dusts"]
+                self.dust_tier = extras["dust_tier"]
+            self.add_as_fuel = bool(extras.get("add_as_fuel", False))
+            self.unrepairable = bool(extras.get("unrepairable", False))
+            self.add_ore = bool(extras.get("add_ore", False))

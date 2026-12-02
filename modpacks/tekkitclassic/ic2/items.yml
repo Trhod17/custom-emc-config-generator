@@ -7,7 +7,7 @@ rubber:
     meta: 0
     recipe:
         - item: sticky_resin
-          qty: 1.5
+          qty: 2
     qty_from_craft: 1
 coal_dust:
     id: 30256
@@ -62,7 +62,7 @@ refined_iron:
     meta: 0
     recipe:
         - item: iron_ingot
-          qty: 1.5
+          qty: 2
     qty_from_craft: 1
 uranium_ore_item:
     id: 30243

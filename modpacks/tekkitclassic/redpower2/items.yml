@@ -47,9 +47,9 @@ brass_ingot:
     meta: 2
     recipe:
         - item: copper_ore
-          qty: 0.75
+          qty: 1
         - item: tin_ingot
-          qty: 0.25
+          qty: 1
     qty_from_craft: 1
 blue_alloy_ingot:
     id: 1258
@@ -726,10 +726,10 @@ stone_anode:
     meta: 2
     recipe:
         - item: redstone
-          qty: 1.33
+          qty: 4
         - item: stone_wafer
-          qty: 1
-    qty_from_craft: 1
+          qty: 3
+    qty_from_craft: 3
 stone_cathode:
     id: 1263
     meta: 3
@@ -755,10 +755,10 @@ silicon_chip:
     meta: 7
     recipe:
         - item: stone_wafer
-          qty: 1
+          qty: 3
         - item: red_doped_wafer
-          qty: 0.33
-    qty_from_craft: 1
+          qty: 1
+    qty_from_craft: 3
 stone_redwire:
     id: 1263
     meta: 5

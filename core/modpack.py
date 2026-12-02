@@ -1,4 +1,3 @@
-import sys
 from pathlib import Path
 
 import yaml
@@ -7,68 +6,63 @@ from core.constants import MODPACKS_DIR
 from core.logger import log
 
 
+class ModPackConfigError(ValueError):
+    """Raised when a modpack configuration is missing required fields."""
+
 class ModPack:
-    def __init__(self):
-        self.name = None
-        self.modpack_id = None
-        self.modpack_version = None
-        self.game_version: str
-        self.era = None
-        self.config_dir = None
+    def __init__(self) -> None:
+        self.name: str | None = None
+        self.modpack_id: str | None = None
+        self.modpack_version: str | None = None
+        self.game_version: str | None = None
+        self.era: str | None = None
+        self.mods: dict[str, Mod] = {}
+        self.generators: list[str] = []
+
+    @staticmethod
+    def _required(data: dict, key: str):
+        if not isinstance(data, dict) or data.get(key) is None:
+            raise ModPackConfigError(f"modpack.yml missing required element: {key}")
+        return data[key]
+
+    def parse(self, data: dict) -> "ModPack":
+        self.name = self._required(data, "name")
+        self.modpack_id = self._required(data, "modpack_id")
+        self.game_version = self._required(data, "game_version")
+        self.modpack_version = data.get("modpack_version")
+        self.generators = self._required(data, "generators")
+        self.era = self._required(data, "era")
+
+        raw_mods = self._required(data, "mods")
         self.mods = {}
-        self.generators: list
-
-    @staticmethod
-    def required(data, element):
-        if data["name"] is None:
-            log.error(f"modpack.yml Missing Required Element {element}")
-            sys.exit()
-        return data[element]
-
-    @staticmethod
-    def optional(data, element):
-        if element in data:
-            return data[element]
-        return None
-
-    def parse(self, data):
-        self.name = self.required(data, "name")
-        self.modpack_id = self.required(data, "modpack_id")
-        self.game_version = self.required(data, "game_version")
-        self.modpack_version = self.optional(data, "modpack_version")
-        self.generators = self.required(data, "generators")
-        self.era = self.required(data, "era")
-
-        raw_mods = self.required(data, "mods")
-        for raw_mod in raw_mods:
+        for mod_name, mod_data in raw_mods.items():
+            log.debug(mod_name)
             mod = Mod()
-            log.debug(f"{raw_mod}")
-            mod.parse(raw_mod, raw_mods[raw_mod], self.modpack_id)
-            self.mods.update({raw_mod: mod})
+            mod.parse(mod_name, mod_data, self.modpack_id)
+            self.mods[mod_name] = mod
 
         return self
 
 
 class Mod:
-    def __init__(self):
-        self.name = None
-        self.modid = None
-        self.version = None
+    def __init__(self) -> None:
+        self.name: str | None = None
+        self.modid: str | None = None
+        self.version: str | None = None
+        self.items: list[dict] = []
+
+    def parse(self, name: str, data: dict, modpack_id: str) -> None:
+        self.name = name
+        self.version = data.get("version")
+        self.modid = data.get("modid")
         self.items = []
 
-    def parse(self, name, data, cpid):
-        self.name = name
-        self.version = data["version"]
-
-        if "modid" in data:
-            self.modid = data["modid"]
-
-        for file in data["configs"]:
-            fileDir = Path(f"{MODPACKS_DIR}/{cpid}/{file}.yml")
-            if fileDir.exists():
-                with open(fileDir) as stream:
+        for config_name in data.get("configs", []):
+            config_path = MODPACKS_DIR / modpack_id / f"{config_name}.yml"
+            if config_path.is_file():
+                with config_path.open("r", encoding="utf-8") as stream:
                     objs = yaml.safe_load(stream)
-                # print(objs)
-                self.items.append(objs)
-                continue
-            log.warn(f"Mod file missing {file}")
+                if objs:
+                    self.items.append(objs)
+            else:
+                log.warning(f"Mod file missing: {config_path}")

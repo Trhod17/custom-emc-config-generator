@@ -35,7 +35,7 @@ brick:
     meta: 0
     recipe:
         - item: clay
-          qty: 1.5
+          qty: 1
     qty_from_craft: 1
 snow_ball:
     id: 332
@@ -114,8 +114,8 @@ blaze_powder:
     meta: 0
     recipe:
         - item: blaze_rod
-          qty: 0.5
-    qty_from_craft: 1
+          qty: 1
+    qty_from_craft: 2
 magma_cream:
     id: 378
     meta: 0
@@ -158,7 +158,7 @@ cooked_porkchop:
     meta: 0
     recipe:
         - item: raw_porkchop
-          qty: 1.3
+          qty: 1
     qty_from_craft: 1
 raw_fish:
     id: 349
@@ -169,7 +169,7 @@ cooked_fish:
     meta: 0
     recipe:
         - item: raw_fish
-          qty: 1.3
+          qty: 1
     qty_from_craft: 1
 raw_chicken:
     id: 365
@@ -180,7 +180,7 @@ cooked_chicken:
     meta: 0
     recipe:
         - item: raw_chicken
-          qty: 1.3
+          qty: 1
     qty_from_craft: 1
 raw_beef:
     id: 363
@@ -191,5 +191,5 @@ cooked_beef:
     meta: 0
     recipe:
         - item: raw_beef
-          qty: 1.3
+          qty: 1
     qty_from_craft: 1

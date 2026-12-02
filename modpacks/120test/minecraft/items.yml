@@ -17,7 +17,7 @@ clay_ball:
 brick:
     recipe:
         - item: clay_ball
-          qty: 1.5
+          qty: 1
     qty_from_craft: 1
 snow_ball:
     emc: 1
@@ -58,8 +58,8 @@ spider_eye:
 blaze_powder:
     recipe:
         - item: blaze_rod
-          qty: 0.5
-    qty_from_craft: 1
+          qty: 1
+    qty_from_craft: 2
 magma_cream:
     recipe:
         - item: slime_ball
@@ -88,26 +88,26 @@ raw_porkchop:
 cooked_porkchop:
     recipe:
         - item: raw_porkchop
-          qty: 1.3
+          qty: 1
     qty_from_craft: 1
 raw_fish:
     emc: 64
 cooked_fish:
     recipe:
         - item: raw_fish
-          qty: 1.3
+          qty: 1
     qty_from_craft: 1
 raw_chicken:
     emc: 64
 cooked_chicken:
     recipe:
         - item: raw_chicken
-          qty: 1.3
+          qty: 1
     qty_from_craft: 1
 raw_beef:
     emc: 64
 cooked_beef:
     recipe:
         - item: raw_beef
-          qty: 1.3
+          qty: 1
     qty_from_craft: 1

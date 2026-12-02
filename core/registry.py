@@ -1,28 +1,33 @@
-import sys
-
 from core.logger import log
 
 
+class DuplicateItemError(ValueError):
+    """Raised when an item name is already registered."""
+
+
+class ItemNotFoundError(KeyError):
+    """Raised when a referenced recipe item does not exist in the registry."""
+
+
 class Registry:
-    _Items: dict
+    def __init__(self) -> None:
+        self._items: dict[str, object] = {}
 
-    def __init__(self):
-        self._Items = {}
+    def add_item(self, name: str, item: object) -> None:
+        if name in self._items:
+            existing = self._items[name]
+            existing_mod = getattr(existing, "mod", "unknown")
+            new_mod = getattr(item, "mod", "unknown")
+            raise DuplicateItemError(
+                f"Item '{name}' from '{new_mod}' already exists in registry from '{existing_mod}'."
+            )
+        self._items[name] = item
 
-    def add_item(self, name, item):
-        if name in self._Items:
-            existing_registry_object = self.get_item(name)
-            error = f"""Item {name} from {item.mod}, Already Exists in Registry from mod {existing_registry_object.mod}"""
-            log.error(error)
-            sys.exit()
-        self._Items[name] = item
+    def get_item(self, name: str) -> object:
+        if name not in self._items:
+            log.error(f"Could not find item: {name}")
+            raise ItemNotFoundError(f"Could not find item: {name}")
+        return self._items[name]
 
-    def get_item(self, item: str):
-        item_obj = self._Items.get(item)
-        if item_obj is None:
-            log.error(f"Could not Find Item: {item}")
-            sys.exit()
-        return item_obj
-
-    def get_all_items(self):
-        return self._Items
+    def get_all_items(self) -> dict[str, object]:
+        return self._items

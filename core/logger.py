@@ -1,13 +1,12 @@
 import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
-
 from rich.logging import RichHandler
-
+from core.constants import LOGS_DIR
 
 def setup_logger(
     name: str = "app",
-    log_file: str | Path = "logs/debug.log",
+    log_file: str | Path = f"{LOGS_DIR}/debug.log",
     console_level: int = logging.INFO,
     file_level: int = logging.DEBUG,
     max_bytes: int = 5
@@ -65,7 +64,6 @@ def setup_logger(
 
 log = setup_logger(
     name="EMC Config Generator",
-    log_file="logs/debug.log",
     backup_count=5,
     rotate_on_start=True,
 )

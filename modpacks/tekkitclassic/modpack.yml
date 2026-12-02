@@ -34,7 +34,6 @@ mods:
     ee2:
         configs:
             - ee2
-        name: EE2
         version: 1.4.6.0
     ic2:
         configs:
